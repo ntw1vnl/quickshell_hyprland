@@ -48,15 +48,14 @@ PanelWindow {
 
         anchors.horizontalCenter: parent.horizontalCenter
 
-        color: Config.Settings.theme.palette.bg
+        color: Config.Settings.theme.palette.background
         border.width: 2
-        border.color: Config.Settings.theme.palette.accent;
+        border.color: Config.Settings.theme.palette.border
 
         implicitWidth: 380//content.implicitWidth + leftPadding + rightPadding
         // implicitWidth: Math.min(content.implicitWidth + leftPadding + rightPadding, maxWidth)
         // implicitHeight: content.implicitHeight + content.anchors.margins * 2
         implicitHeight: contentLoader.implicitHeight + 24
-
 
         Loader {
             id: contentLoader
@@ -93,5 +92,4 @@ PanelWindow {
         //     // }
         // }
     }
-
 }

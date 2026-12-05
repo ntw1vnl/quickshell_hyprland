@@ -53,7 +53,7 @@ Widgets.Chip {
         property string name
         property bool connected
         height: root.height - root.padding * 2
-        bgColor: connected ? Config.Settings.colors.green : Config.Settings.colors.red
+        bgColor: connected ? Config.Settings.colors.success : Config.Settings.colors.danger
         content: Row {
             id: row
             spacing: 4
@@ -61,7 +61,7 @@ Widgets.Chip {
             Widgets.Text {
                 id: text
                 anchors.verticalCenter: parent.verticalCenter
-                color: Config.Settings.colors.bgDark
+                color: Config.Settings.colors.background
                 text: chip.name
                 font.pointSize: 10
             }

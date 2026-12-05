@@ -11,19 +11,20 @@ Button {
 
     function implicitBgColor() {
         if (!root.enabled) {
-            //TODO: define better color ?
-            return Config.Settings.colors.bgLight;
+            return Config.Settings.colors.background;
         }
         if (root.pressed) {
-            return Qt.lighter(Config.Settings.colors.bg, 1.8);
+            return Config.Settings.colors.surfaceSunken;
         }
         if (root.hovered) {
-            return Qt.lighter(Config.Settings.colors.bg, 1.6);
+            return Config.Settings.colors.surfaceRaised;
         }
-        return Config.Settings.colors.bg;
+        return Config.Settings.colors.surface;
     }
 
     property color bgColor: implicitBgColor()
+
+    text: "toto"
 
     contentItem: Widgets.Text {
         leftPadding: root.indicator.width + root.spacing
@@ -32,7 +33,6 @@ Button {
         elide: Text.ElideRight
         text: root.text
         size: root.size
-        color: root.enabled ? Config.Settings.colors.text : Config.Settings.colors.textDisabled
     }
 
     background: Rectangle {

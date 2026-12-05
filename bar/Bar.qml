@@ -17,7 +17,7 @@ PanelWindow {
 
     implicitHeight: 32
     color: "transparent"
-    // color: Config.Settings.theme.palette.bg
+    // color: Config.Settings.theme.palette.surface
     aboveWindows: false
 
     property real margins: 4

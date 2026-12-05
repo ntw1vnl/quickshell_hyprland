@@ -107,12 +107,12 @@ Widgets.Chip {
     component AudioDeviceChip: Widgets.Chip {
         id: chip
         height: root.height - root.padding * 2
-        bgColor: Config.Settings.colors.green
+        bgColor: Config.Settings.colors.success
 
         required property string name
         required property int deviceType
 
-        property color foreground: Config.Settings.colors.bgDark
+        property color foreground: Config.Settings.colors.background
 
         content: Row {
             anchors.centerIn: parent

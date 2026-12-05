@@ -13,7 +13,7 @@ ProgressBar {
     background: Rectangle {
         implicitHeight: root.implicitHeight
         implicitWidth: root.implicitWidth
-        color: Config.Settings.theme.palette.bgLight
+        color: Config.Settings.theme.palette.surface
         radius: 0
     }
 
@@ -24,8 +24,8 @@ ProgressBar {
         Rectangle {
             width: root.visualPosition * parent.width
             height: parent.height
-            color: Config.Settings.theme.palette.accent
+            color: Config.Settings.theme.palette.primary
             radius: 0
         }
-    } 
+    }
 }

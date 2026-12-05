@@ -58,7 +58,7 @@ Widgets.Chip {
             return true;
         }
 
-        bgColor: active ? Config.Settings.colors.green : Config.Settings.colors.red
+        bgColor: active ? Config.Settings.colors.success : Config.Settings.colors.danger
 
         onLeftClicked: {
             if (active) {
@@ -81,7 +81,7 @@ Widgets.Chip {
             Widgets.Text {
                 id: text
                 anchors.verticalCenter: parent.verticalCenter
-                color: Config.Settings.colors.bgDark
+                color: Config.Settings.colors.background
                 font.pointSize: 10
                 text: {
                     if (!root.displayPattern) {

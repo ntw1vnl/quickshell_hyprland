@@ -14,9 +14,9 @@ Singleton {
         function batteryLevelColor(value, defaultColor) {
             //value float between 0 and 1
             if (value <= Config.Settings.battery.criticalTreshold) {
-                return Config.Settings.colors.red;
+                return Config.Settings.colors.danger;
             } else if (value <= Config.Settings.battery.warningTreshold) {
-                return Config.Settings.colors.yellow;
+                return Config.Settings.colors.warning;
             }
             return defaultColor;
         }
@@ -28,10 +28,10 @@ Singleton {
     }
 
     function batteryLevelBgColor(value) {
-        return internal.batteryLevelColor(value, Config.Settings.colors.green);
-   }
+        return internal.batteryLevelColor(value, Config.Settings.colors.success);
+    }
 
     function batteryLevelTextColor(value) {
-        return internal.batteryLevelColor(value, Config.Settings.colors.text);
+        return internal.batteryLevelColor(value, Config.Settings.colors.textPrimary);
     }
 }

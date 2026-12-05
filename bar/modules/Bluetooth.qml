@@ -65,14 +65,14 @@ Widgets.Chip {
     component BluetoothDeviceChip: Widgets.Chip {
         id: chip
         height: root.height - root.padding * 2
-        bgColor: batteryAvailable && root.displayBatteryLevelBg ? Utils.Display.batteryLevelBgColor(battery) : Config.Settings.colors.green
+        bgColor: batteryAvailable && root.displayBatteryLevelBg ? Utils.Display.batteryLevelBgColor(battery) : Config.Settings.colors.success
 
         required property string name
         required property string icon
         required property bool batteryAvailable
         required property real battery
 
-        property color foreground: Config.Settings.colors.bgDark
+        property color foreground: Config.Settings.colors.surface
 
         content: Row {
             id: adapterContentRow

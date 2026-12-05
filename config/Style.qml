@@ -1,7 +1,6 @@
 pragma Singleton
 
 import QtQuick
-import Quickshell.Io
 
 import "../utils/Utils.js" as UtilsJS
 
@@ -69,26 +68,38 @@ QtObject {
 
     readonly property Theme defaultTheme: catpuccinMochaTheme
 
-    readonly property list<Theme> defaultThemes: [catpuccinMochaTheme, catpuccinLatteTheme]
+    readonly property list<Theme> defaultThemes: [catpuccinMochaTheme, catpuccinLatteTheme, tokyoNightTheme]
 
     readonly property Theme catpuccinMochaTheme: Theme {
         name: "catpuccin-mocha"
+        isDark: true
         palette: ColorPalette {
-            bgDark: mocha.crust
-            bg: mocha.mantle
-            bgLight: mocha.surface1
-            text: mocha.text
-            textMuted: mocha.subtext1
-            textDisabled: mocha.subtext0
-            textDark: mocha.crust
+            //background
+            background: colors.crust
+            surface: colors.base
+            surfaceRaised: colors.surface0
+            surfaceSunken: colors.surface1
 
-            green: mocha.green
-            yellow: mocha.peach
-            red: mocha.red
+            //text
+            textPrimary: colors.text
+            textSecondary: colors.subtext1
+            textMuted: colors.subtext0
 
-            accent: mocha.maroon
+            //feedback
+            success: colors.green
+            warning: colors.peach
+            danger: colors.red
+            info: colors.blue
 
-            readonly property QtObject mocha: QtObject {
+            //controls
+            border: colors.lavender
+            disabled: colors.surface2
+
+            //actions
+            primary: colors.peach
+            secondary: colors.mauve
+
+            readonly property QtObject colors: QtObject {
                 readonly property color rosewater: "#f5e0dc"
                 readonly property color flamingo: "#f2cdcd"
                 readonly property color pink: "#f5c2e7"
@@ -121,22 +132,34 @@ QtObject {
 
     readonly property Theme catpuccinLatteTheme: Theme {
         name: "catpuccin-latte"
+        isDark: false
         palette: ColorPalette {
-            bgDark: latte.crust
-            bg: latte.mantle
-            bgLight: latte.surface1
-            text: latte.text
-            textMuted: latte.subtext1
-            textDisabled: latte.subtext0
-            textDark: latte.crust
+            //background
+            background: colors.crust
+            surface: colors.base
+            surfaceRaised: colors.surface0
+            surfaceSunken: colors.surface1
 
-            green: latte.green
-            yellow: latte.peach
-            red: latte.red
+            //text
+            textPrimary: colors.text
+            textSecondary: colors.subtext1
+            textMuted: colors.subtext0
 
-            accent: latte.maroon
+            //feedback
+            success: colors.green
+            warning: colors.peach
+            danger: colors.red
+            info: colors.blue
 
-            readonly property QtObject latte: QtObject {
+            //controls
+            border: colors.lavender
+            disabled: colors.surface2
+
+            //actions
+            primary: colors.peach
+            secondary: colors.mauve
+
+            readonly property QtObject colors: QtObject {
                 readonly property color rosewater: "#dc8a78"
                 readonly property color flamingo: "#dd7878"
                 readonly property color pink: "#ea76cb"
@@ -163,6 +186,56 @@ QtObject {
                 readonly property color base: "#eff1f5"
                 readonly property color mantle: "#e6e9ef"
                 readonly property color crust: "#dce0e8"
+            }
+        }
+    }
+
+    readonly property Theme tokyoNightTheme: Theme {
+        name: "tokyo-night"
+        isDark: true
+        palette: ColorPalette {
+            //background
+            background: colors.backgroundDark
+            surface: colors.background
+            surfaceRaised: colors.highlight
+            surfaceSunken: colors.terminalBlack
+
+            //text
+            textPrimary: colors.foreground
+            textSecondary: colors.comment
+            textMuted: colors.foregroundDark
+
+            //feedback
+            success: colors.green
+            warning: colors.yellow
+            danger: colors.red
+            info: colors.cyan
+
+            //controls
+            border: colors.cyan
+            disabled: colors.background
+
+            //actions
+            primary: colors.blueBright
+            secondary: colors.teal
+
+            readonly property QtObject colors: QtObject {
+                readonly property color background: "#1A1B26"
+                readonly property color backgroundDark: "#16161E"
+                readonly property color highlight: "#292E42"
+                readonly property color terminalBlack: "#414868"
+                readonly property color foreground: "#C0CAF5"
+                readonly property color foregroundDark: "#A9B1D6"
+                readonly property color comment: "#565F89"
+                readonly property color red: "#F7768E"
+                readonly property color orange: "#FF9E64"
+                readonly property color yellow: "#E0AF68"
+                readonly property color green: "#9ECE6A"
+                readonly property color teal: "#73DACA"
+                readonly property color cyan: "#7DCFFF"
+                readonly property color blue: "#7AA2F7"
+                readonly property color blueBright: "#2AC3DE"
+                readonly property color purple: "#BB9AF7"
             }
         }
     }

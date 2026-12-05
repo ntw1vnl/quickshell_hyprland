@@ -35,12 +35,10 @@ Widgets.Chip {
         id: internal
 
         readonly property int status: {
-            if (Services.UpdateHandler.totalUpdatesCount > settings.criticalTreshold &&
-                settings.criticalTreshold !== -1) {
+            if (Services.UpdateHandler.totalUpdatesCount > settings.criticalTreshold && settings.criticalTreshold !== -1) {
                 return Updates.Status.Critical;
             }
-            if (Services.UpdateHandler.totalUpdatesCount > settings.warningTreshold &&
-                settings.warningTreshold !== -1) {
+            if (Services.UpdateHandler.totalUpdatesCount > settings.warningTreshold && settings.warningTreshold !== -1) {
                 return Updates.Status.Warning;
             }
             return Updates.Status.Normal;
@@ -49,11 +47,11 @@ Widgets.Chip {
         readonly property color color: {
             switch (internal.status) {
             case Updates.Status.Normal:
-                return Config.Settings.colors.text;
+                return Config.Settings.colors.textPrimary;
             case Updates.Status.Warning:
-                return Config.Settings.colors.yellow;
+                return Config.Settings.colors.warning;
             case Updates.Status.Critical:
-                return Config.Settings.colors.red;
+                return Config.Settings.colors.danger;
             }
         }
     }

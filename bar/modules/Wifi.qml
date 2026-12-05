@@ -51,7 +51,7 @@ Widgets.Chip {
         id: wifiNameChip
         Widgets.Chip {
             height: root.height - root.padding * 2
-            bgColor: Config.Settings.colors.green
+            bgColor: Config.Settings.colors.success
             content: Row {
                 id: row
                 spacing: 4
@@ -59,7 +59,7 @@ Widgets.Chip {
                 Widgets.Text {
                     id: text
                     anchors.verticalCenter: parent.verticalCenter
-                    color: Config.Settings.colors.bgDark
+                    color: Config.Settings.colors.background
                     text: root.network?.name ?? ""
                     font.pointSize: 10
                 }

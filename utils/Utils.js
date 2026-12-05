@@ -4,6 +4,7 @@ function isThemeObjValid(jsonObj) {
   const keys = Object.keys(jsonObj);
   const expectedKeys = [
     "name",
+    "isDark",
     "palette"
   ];
   let allKeysExisting = true;
@@ -19,17 +20,21 @@ function isThemeObjValid(jsonObj) {
 function isColorPaletteObjValid(jsonObj) {
   const keys = Object.keys(jsonObj);
   const expectedKeys = [
-    "bgDark",
-    "bg",
-    "bgLight",
-    "text",
+    "background",
+    "surface",
+    "surfaceRaised",
+    "surfaceSunken",
+    "textPrimary",
+    "textSecondary",
     "textMuted",
-    "textDisabled",
-    "textDark",
-    "green",
-    "yellow",
-    "red",
-    "accent"
+    "primary",
+    "secondary",
+    "border",
+    "disabled",
+    "success",
+    "warning",
+    "danger",
+    "info"
   ];
   let allKeysExisting = true;
   for (const key of expectedKeys) {
@@ -47,17 +52,21 @@ function createPaletteObj(jsonObj, parent) {
   }
   const component = Qt.createComponent("../config/ColorPalette.qml");
   const obj = component.createObject(parent, {
-    bgDark : jsonObj.bgDark,
-    bg: jsonObj.bg,
-    bgLight: jsonObj.bgLight,
-    text: jsonObj.text,
+    background: jsonObj.background, 
+    surface: jsonObj.surface,
+    surfaceRaised: jsonObj.surfaceRaised,
+    surfaceSunken: jsonObj.surfaceSunken,
+    textPrimary: jsonObj.textPrimary,
+    textSecondary: jsonObj.textSecondary,
     textMuted: jsonObj.textMuted,
-    textDisabled: jsonObj.textDisabled,
-    textDark: jsonObj.textDark,
-    green: jsonObj.green,
-    yellow: jsonObj.yellow,
-    red: jsonObj.red,
-    accent: jsonObj.accent
+    primary: jsonObj.primary,
+    secondary: jsonObj.secondary,
+    border: jsonObj.border,
+    disabled: jsonObj.disabled,
+    success: jsonObj.success,
+    warning: jsonObj.warning,
+    danger: jsonObj.danger,
+    info: jsonObj.info
   });
   if (!obj) {
     console.error(`error creating Palette object`);
@@ -69,9 +78,16 @@ function createThemeObject(jsonObj, parent) {
   if (!jsonObj || !isThemeObjValid(jsonObj) ) {
     return null;
   }
+  const paletteObj = createPaletteObj(jsonObj.palette);
+  if (!paletteObj) {
+    console.error("Error creating ColorPalette object");
+    return null;
+  }
   const component = Qt.createComponent("../config/Theme.qml");
   const obj = component.createObject(parent, {
-    name: jsonObj.name
+    name: jsonObj.name,
+    isDark: jsonObj.isDark,
+    palette: paletteObj
   });
   if (obj == null) {
     console.error("Error creating Theme object");

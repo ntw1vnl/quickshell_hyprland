@@ -8,6 +8,6 @@ Rectangle {
     implicitHeight: 2
     implicitWidth: 48
 
-    color: Config.Settings.colors.text
+    color: Config.Settings.colors.textPrimary
     opacity: 0.2
 }

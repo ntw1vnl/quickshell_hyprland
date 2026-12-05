@@ -53,7 +53,7 @@ PopupWindow {
         anchors.fill: parent
         anchors.margins: root.padding
         radius: 8
-        color: Config.Settings.colors.bgDark
+        color: Config.Settings.colors.background
 
         Private.TrayMenuContent {
             id: content

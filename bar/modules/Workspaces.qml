@@ -21,8 +21,8 @@ Widgets.Chip {
         required property bool focused
         required property bool urgent
 
-        property color defaultBgColor: Config.Settings.colors.bgLight
-        property color activeBgColor: Config.Settings.colors.accent
+        property color defaultBgColor: Config.Settings.colors.surfaceSunken
+        property color activeBgColor: Config.Settings.colors.primary
 
         bgColor: active ? activeBgColor : defaultBgColor
 
@@ -72,7 +72,7 @@ Widgets.Chip {
             anchors.centerIn: parent
             text: (workspaceButton.identifier == "-1" ? "S" : workspaceButton.identifier)// + (workspaceButton.urgent ? " !" : "")
             highlight: workspaceButton.focused || workspaceButton.urgent
-            highlightColor: Config.Settings.colors.bg
+            highlightColor: Config.Settings.colors.background
         }
     }
 

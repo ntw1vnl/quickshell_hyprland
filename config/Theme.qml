@@ -3,7 +3,7 @@ import QtQuick
 QtObject {
     id: root
 
-    property string name
-    property ColorPalette palette
-
+    required property string name
+    required property bool isDark
+    required property ColorPalette palette
 }

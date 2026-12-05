@@ -30,7 +30,7 @@ Widgets.Chip {
 
     property int displayMode: UtilsJS.enumStringToValue(Battery.DisplayMode, "Battery.DisplayMode", settings.displayMode, Battery.DisplayMode.DisplayNone)
     property bool ignoreBluetoothDevices: settings.ignoreBluetoothDevices
-    property color foreground: charging ? Config.Settings.colors.green : Utils.Display.batteryLevelTextColor(chargeLevel)
+    property color foreground: charging ? Config.Settings.colors.success : Utils.Display.batteryLevelTextColor(chargeLevel)
 
     enableHover: true
 
@@ -58,7 +58,7 @@ Widgets.Chip {
         required property int type
         required property bool isBluetoothDevice
 
-        property color foreground: Config.Settings.colors.bg
+        property color foreground: Config.Settings.colors.background
 
         visible: {
             if (root.ignoreBluetoothDevices && isBluetoothDevice) {
@@ -118,7 +118,7 @@ Widgets.Chip {
             anchors.verticalCenter: parent.verticalCenter
             font.pointSize: 13
             text: "lock_clock"
-            color: Config.Settings.colors.green
+            color: Config.Settings.colors.success
             visible: idleInhibitor.enabled
         }
 

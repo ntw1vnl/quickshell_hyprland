@@ -58,7 +58,7 @@ Widgets.Chip {
             anchors.verticalCenter: parent.verticalCenter
             font.pointSize: 16
             text: "dark_mode"
-            color: Config.Settings.colors.red
+            color: Config.Settings.colors.danger
         }
     }
 }

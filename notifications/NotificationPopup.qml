@@ -14,16 +14,16 @@ Rectangle {
 
     property real iconSize: 32
 
-    color: Config.Settings.theme.palette.bg
+    color: Config.Settings.theme.palette.background
     border.width: 2
     border.color: {
         switch (notification.urgency) {
         case NotificationUrgency.Low:
-            return Config.Settings.theme.palette.accent;
+            return Config.Settings.theme.palette.border;
         case NotificationUrgency.Normal:
-            return Config.Settings.theme.palette.accent;
+            return Config.Settings.theme.palette.border;
         case NotificationUrgency.Critical:
-            return Config.Settings.theme.palette.red;
+            return Config.Settings.theme.palette.danger;
         }
     }
 
@@ -84,7 +84,7 @@ Rectangle {
                 width: parent.width
                 wrapMode: Text.Wrap
                 font.pointSize: 11
-                color: root.notification.urgency == NotificationUrgency.Critical ? Config.Settings.theme.palette.red : Config.Settings.theme.palette.text
+                color: root.notification.urgency == NotificationUrgency.Critical ? Config.Settings.theme.palette.danger : Config.Settings.theme.palette.textPrimary
             }
 
             Widgets.Text {
@@ -96,7 +96,6 @@ Rectangle {
                 font.bold: false
                 font.pointSize: 11
             }
-
         }
     }
 }

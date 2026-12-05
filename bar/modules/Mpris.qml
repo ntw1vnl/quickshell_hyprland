@@ -266,7 +266,7 @@ Widgets.Chip {
                 height: 2
                 radius: height / 2
                 width: progressWidth
-                color: Config.Settings.colors.green
+                color: Config.Settings.colors.success
                 visible: root.displayProgessBar && progressSupported
 
                 readonly property bool progressSupported: root.activePlayer ? root.activePlayer.positionSupported && root.activePlayer.lengthSupported : false
