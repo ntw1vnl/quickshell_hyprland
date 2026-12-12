@@ -2,7 +2,6 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Quickshell.Hyprland
-import Quickshell
 
 import "./" as Services
 import qs.utils as Utils
@@ -10,15 +9,25 @@ import qs.utils as Utils
 QtObject {
     id: root
 
+    property GlobalShortcut lockscreen: GlobalShortcut {
+        description: "Displays the lockscreen"
+        name: "lockscreen"
+        onPressed: {
+            const obj = Utils.Globals.lockScreen;
+            if (obj) {
+                obj.locked = true;
+            }
+        }
+    }
+
     property GlobalShortcut toggleLogoutMenu: GlobalShortcut {
         description: "Toggles logout menu"
         name: "toggleLogoutMenu"
         onPressed: {
             const obj = Utils.Globals.logoutMenu;
-            if (!obj) {
-                return;
+            if (obj) {
+                obj.visible = !obj.visible;
             }
-            obj.visible = !obj.visible;
         }
     }
 
@@ -27,10 +36,9 @@ QtObject {
         name: "toggleWallpaperSelector"
         onPressed: {
             const obj = Utils.Globals.wpSelector;
-            if (!obj) {
-                return;
+            if (obj) {
+                obj.visible = !obj.visible;
             }
-            obj.visible = !obj.visible;
         }
     }
 
@@ -39,10 +47,9 @@ QtObject {
         name: "toggleBar"
         onPressed: {
             const bar = Utils.Globals.bar;
-            if (!bar) {
-                return;
+            if (bar) {
+                bar.visible = !bar.visible;
             }
-            bar.visible = !bar.visible;
         }
     }
 
@@ -50,11 +57,10 @@ QtObject {
         description: "Displays next center module in bar"
         name: "nextCenterBarModule"
         onPressed: {
-            const switchable = Utils.Globals.centerSwitchable;
-            if (!switchable) {
-                return;
+            const obj = Utils.Globals.centerSwitchable;
+            if (obj) {
+                switchable.displayNext();
             }
-            switchable.displayNext();
         }
     }
 

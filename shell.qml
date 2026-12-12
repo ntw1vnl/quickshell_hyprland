@@ -24,6 +24,8 @@ ShellRoot {
 
     LogoutMenu {}
 
+    LockScreen {}
+
     Wallpaper {}
 
     WallpaperSelector {}

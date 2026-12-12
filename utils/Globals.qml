@@ -2,14 +2,22 @@ pragma Singleton
 
 import QtQuick
 import Quickshell
-import Quickshell.Wayland
+
+import qs.bar
 import qs.widgets
+import qs.wallpaper
+import qs
 
 Singleton {
     id: root
 
-    property PanelWindow bar
+    property Bar bar
     property Switchable centerSwitchable
-    property PanelWindow logoutMenu
-    property PanelWindow wpSelector
+    property LogoutMenu logoutMenu
+    property WallpaperSelector wpSelector
+    property LockScreen lockScreen
+
+    readonly property SystemClock clock: SystemClock {
+        precision: SystemClock.Minutes
+    }
 }

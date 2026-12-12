@@ -93,7 +93,7 @@ PanelWindow {
             display: "Lock",
             icon: "lock",
             action: function () {
-            //TODO: add locksceen
+                Utils.Globals.lockScreen.locked = true;
             }
         },
         {
