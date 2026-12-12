@@ -24,8 +24,6 @@ Button {
 
     property color bgColor: implicitBgColor()
 
-    text: "toto"
-
     contentItem: Widgets.Text {
         leftPadding: root.indicator.width + root.spacing
         verticalAlignment: Text.AlignVCenter

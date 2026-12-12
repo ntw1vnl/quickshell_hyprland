@@ -109,3 +109,7 @@ function enumStringToValue(enumType, enumName, str, fallback) {
     return fallback;
   }
 }
+
+function addAlpha(color, value) {
+  return Qt.rgba(color.r, color.g, color.b, value);
+}

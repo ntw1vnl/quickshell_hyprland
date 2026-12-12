@@ -36,9 +36,10 @@ Widgets.Chip {
 
     onLeftClicked: {
         if (!settings.leftClickedCmd || settings.leftClickedCmd.length == 0) {
-            return;
+            Utils.Globals.logoutMenu.visible = true;
+        } else {
+            Quickshell.execDetached(settings.leftClickedCmd);
         }
-        Quickshell.execDetached(settings.leftClickedCmd);
     }
 
     onRightClicked: {

@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import Quickshell.Hyprland
 import Quickshell
@@ -7,6 +9,18 @@ import qs.utils as Utils
 
 QtObject {
     id: root
+
+    property GlobalShortcut toggleLogoutMenu: GlobalShortcut {
+        description: "Toggles logout menu"
+        name: "toggleLogoutMenu"
+        onPressed: {
+            const obj = Utils.Globals.logoutMenu;
+            if (!obj) {
+                return;
+            }
+            obj.visible = !obj.visible;
+        }
+    }
 
     property GlobalShortcut toggleBarShortcut: GlobalShortcut {
         description: "Toggles bar visibility"

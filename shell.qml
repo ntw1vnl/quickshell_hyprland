@@ -21,6 +21,8 @@ ShellRoot {
 
     Bar {}
 
+    LogoutMenu {}
+
     BatteryNotifier {}
 
     HyprlandShortcuts {}

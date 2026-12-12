@@ -90,10 +90,7 @@
     },
     "battery": {
       "displayMode": "DisplayIconOnly",
-      "ignoreBluetoothDevices": true,
-      "leftClickedCmd": [
-        "wleave"
-      ]
+      "ignoreBluetoothDevices": true
     },
     "mpris": {
       "displayProgressBar": true,
