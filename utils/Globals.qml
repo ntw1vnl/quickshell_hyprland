@@ -11,8 +11,6 @@ import qs
 Singleton {
     id: root
 
-    property Bar bar
-    property Switchable centerSwitchable
     property LogoutMenu logoutMenu
     property WallpaperSelector wpSelector
     property LockScreen lockScreen

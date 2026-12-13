@@ -15,23 +15,23 @@ PanelWindow {
         right: true
     }
 
+    margins {
+        left: spacing
+        right: spacing
+    }
+
     implicitHeight: 32
     color: "transparent"
     // color: Config.Settings.theme.palette.surface
     aboveWindows: false
 
-    property real margins: 4
-
-    Component.onCompleted: {
-        Utils.Globals.bar = root;
-        Utils.Globals.centerSwitchable = centerSwitchableModule;
-    }
+    property alias centerSwitchableModule: centerSwitchableModule
+    property real spacing: 4
 
     Row {
         anchors.left: parent.left
-        anchors.leftMargin: root.margins
         anchors.verticalCenter: parent.verticalCenter
-        spacing: 4
+        spacing: root.spacing
         Modules.Workspaces {}
         Modules.Mpris {}
     }
@@ -39,7 +39,7 @@ PanelWindow {
     Row {
         anchors.verticalCenter: parent.verticalCenter
         anchors.horizontalCenter: parent.horizontalCenter
-        spacing: 4
+        spacing: root.spacing
         Widgets.Switchable {
             id: centerSwitchableModule
             items: [
@@ -53,8 +53,7 @@ PanelWindow {
     Row {
         anchors.right: parent.right
         anchors.verticalCenter: parent.verticalCenter
-        anchors.rightMargin: root.margins
-        spacing: 4
+        spacing: root.spacing
         Modules.NightLight {}
         Modules.Updates {}
         Modules.Volume {}

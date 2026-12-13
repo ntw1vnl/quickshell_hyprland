@@ -3,37 +3,36 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
-import Quickshell.Services.Notifications
 
 import qs.widgets as Widgets
 import qs.config as Config
+import qs.utils as Utils
 
 PanelWindow {
     id: root
     WlrLayershell.layer: WlrLayer.Overlay
 
-    exclusionMode: ExclusionMode.Ignore
-
-    anchors.bottom: true
-    anchors.left: true
-    anchors.right: true
-
-    color: "transparent"
-
-    implicitHeight: rect.implicitHeight
-    implicitWidth: rect.implicitWidth
+    anchors {
+        bottom: true
+        left: true
+        right: true
+    }
 
     margins.bottom: Math.round(screen.height * 0.10)
-
+    implicitHeight: rect.implicitHeight
+    implicitWidth: rect.implicitWidth
+    exclusionMode: ExclusionMode.Ignore
+    screen: Utils.HyprlandUtils.getFocusedScreen()
+    color: "transparent"
     visible: false
+
+    property alias content: contentLoader.sourceComponent
+    property alias contentLoaderSource: contentLoader.source
 
     function display() {
         visible = true;
         timer.restart();
     }
-
-    property alias content: contentLoader.sourceComponent
-    property alias contentLoaderSource: contentLoader.source
 
     Timer {
         id: timer

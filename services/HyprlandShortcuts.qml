@@ -9,6 +9,9 @@ import qs.utils as Utils
 QtObject {
     id: root
 
+    signal toggleBarVisibilityRequested
+    signal displayNextCenterModuleRequested
+
     property GlobalShortcut lockscreen: GlobalShortcut {
         description: "Displays the lockscreen"
         name: "lockscreen"
@@ -46,10 +49,7 @@ QtObject {
         description: "Toggles bar visibility"
         name: "toggleBar"
         onPressed: {
-            const bar = Utils.Globals.bar;
-            if (bar) {
-                bar.visible = !bar.visible;
-            }
+            root.toggleBarVisibilityRequested();
         }
     }
 
@@ -57,10 +57,7 @@ QtObject {
         description: "Displays next center module in bar"
         name: "nextCenterBarModule"
         onPressed: {
-            const obj = Utils.Globals.centerSwitchable;
-            if (obj) {
-                switchable.displayNext();
-            }
+            root.displayNextCenterModuleRequested();
         }
     }
 
