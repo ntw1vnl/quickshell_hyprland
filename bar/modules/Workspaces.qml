@@ -24,7 +24,7 @@ Widgets.Chip {
         property color defaultBgColor: Config.Settings.colors.surfaceSunken
         property color activeBgColor: Config.Settings.colors.primary
 
-        bgColor: active ? activeBgColor : defaultBgColor
+        bgColor: focused ? activeBgColor : defaultBgColor
 
         SequentialAnimation {
             id: urgentAnimation
