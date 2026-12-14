@@ -14,7 +14,7 @@ Widgets.Chip {
     rightPadding: 16
     enableHover: true
 
-    readonly property JsonObject settings: Config.Settings.modules.clock
+    readonly property JsonObject settings: Config.Settings.bar.clock
     readonly property string defaultFormat: "ddd dd - hh:mm"
     property string format: settings.format ?? defaultFormat
 

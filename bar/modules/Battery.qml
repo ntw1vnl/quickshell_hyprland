@@ -22,7 +22,7 @@ Widgets.Chip {
         DisplayNone
     }
 
-    readonly property JsonObject settings: Config.Settings.modules.battery
+    readonly property JsonObject settings: Config.Settings.bar.battery
     readonly property var displayDevice: UPower.displayDevice
     readonly property var devices: UPower.devices
     readonly property bool charging: root.displayDevice.state == UPowerDeviceState.Charging

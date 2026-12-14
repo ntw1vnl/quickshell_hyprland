@@ -19,7 +19,7 @@ Widgets.Chip {
         Critical
     }
 
-    readonly property JsonObject settings: Config.Settings.modules.updates
+    readonly property JsonObject settings: Config.Settings.bar.updates
 
     rightPadding: 8
     visible: Services.UpdateHandler.kernelUpdateAvailable || Services.UpdateHandler.totalUpdatesCount > settings.minTreshold

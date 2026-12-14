@@ -24,7 +24,7 @@ Singleton {
         return bScore - aScore;
     })
 
-    readonly property JsonObject settings: Config.Settings.modules.mpris
+    readonly property JsonObject settings: Config.Settings.bar.mpris
     readonly property MprisPlayer activePlayer: playersByPriority.length > 0 ? playersByPriority[0] : null
     property bool ignoreBrowsers: settings.ignoreBrowsers
     property bool alwaysPrioritizeMediaPlayers: settings.alwaysPrioritizeMediaPlayers //if true, priritize media players event if they are paused and a browser is playing

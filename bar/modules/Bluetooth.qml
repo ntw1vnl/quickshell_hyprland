@@ -22,7 +22,7 @@ Widgets.Chip {
         DisplayNone // display nothing
     }
 
-    readonly property JsonObject settings: Config.Settings.modules.bluetooth
+    readonly property JsonObject settings: Config.Settings.bar.bluetooth
     readonly property QSB.BluetoothAdapter defaultAdapter: QSB.Bluetooth.defaultAdapter
     readonly property var devices: defaultAdapter?.devices
     readonly property var connectedDevices: devices?.values.filter(device => device.connected)

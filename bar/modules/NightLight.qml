@@ -19,7 +19,7 @@ Widgets.Chip {
         DisplayAlways
     }
 
-    readonly property JsonObject settings: Config.Settings.modules.nightLight
+    readonly property JsonObject settings: Config.Settings.bar.nightLight
     property int displayMode: UtilsJS.enumStringToValue(NightLight.DisplayMode, "NightLight.DisplayMode", settings.displayMode, NightLight.DisplayMode.DisplayProfileNotIdentity)
 
     visible: {

@@ -23,7 +23,7 @@ Widgets.Chip {
     bottomPadding: 0
     visible: activePlayer != null
 
-    readonly property JsonObject settings: Config.Settings.modules.mpris
+    readonly property JsonObject settings: Config.Settings.bar.mpris
     readonly property MprisPlayer activePlayer: Services.MprisService.activePlayer
     readonly property DesktopEntry activePlayerDesktopEntry: Services.MprisService.getDesktopEntry(activePlayer)
     readonly property bool canGoNext: root.activePlayer?.canGoNext ?? false

@@ -27,7 +27,7 @@ Widgets.Chip {
     padding: 4
     enableHover: true
 
-    readonly property JsonObject settings: Config.Settings.modules.wifi
+    readonly property JsonObject settings: Config.Settings.bar.wifi
     readonly property WifiDevice device: Networking.devices.values.find(device => device.type === DeviceType.Wifi) ?? null
     readonly property WifiNetwork network: device?.networks.values.find(network => network.connected == true) ?? null
     property int displayMode: UtilsJS.enumStringToValue(Wifi.DisplayMode, "Wifi.DisplayMode", settings.displayMode, Wifi.DisplayMode.DisplayNone)

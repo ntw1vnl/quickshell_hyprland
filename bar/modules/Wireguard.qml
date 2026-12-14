@@ -18,7 +18,7 @@ Widgets.Chip {
         DisplayPreferred //Only display wireguard connections defined in "preferredConnections" array
     }
 
-    readonly property JsonObject settings: Config.Settings.modules.wireguard
+    readonly property JsonObject settings: Config.Settings.bar.wireguard
     property int displayMode: UtilsJS.enumStringToValue(Wireguard.DisplayMode, "Wireguard.DisplayMode", settings.displayMode, Wireguard.DisplayMode.DisplayAll)
     property string displayPattern: settings.displayPattern
     property bool displayOnlyActiveConnections: settings.displayOnlyActiveConnections

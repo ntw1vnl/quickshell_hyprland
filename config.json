@@ -35,7 +35,7 @@
       "urgentIntervalSecs": 20
     }
   },
-  "modules": {
+  "bar": {
     "clock": {
       "format": "ddd dd - hh:mm"
     },

@@ -3,7 +3,6 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Quickshell.Io
-import Quickshell.Services.Pipewire
 
 import qs.config as Config
 import qs.services as Services
@@ -33,7 +32,7 @@ Widgets.Chip {
         Usb
     }
 
-    readonly property JsonObject settings: Config.Settings.modules.volume
+    readonly property JsonObject settings: Config.Settings.bar.volume
     readonly property DeviceInfo deviceInfo: DeviceInfo {}
 
     property int deviceDisplayMode: UtilsJS.enumStringToValue(Volume.DeviceDisplayMode, "Volume.DeviceDisplayMode", settings.deviceDisplayMode, Volume.DeviceDisplayMode.DeviceDisplayIconOnly)

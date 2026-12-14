@@ -9,7 +9,7 @@ Singleton {
 
     property alias battery: adapter.battery
     property alias location: adapter.location
-    property alias modules: adapter.modules
+    property alias bar: adapter.bar
     property alias style: adapter.style
 
     property Theme theme: Style.getThemeByName(style.theme, style.customThemes)

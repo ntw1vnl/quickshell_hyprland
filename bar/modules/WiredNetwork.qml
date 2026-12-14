@@ -23,7 +23,7 @@ Widgets.Chip {
 
     readonly property list<WiredDevice> devices: Networking.devices.values.filter(device => device.type === DeviceType.Wired)
 
-    readonly property JsonObject settings: Config.Settings.modules.network
+    readonly property JsonObject settings: Config.Settings.bar.network
     property int displayMode: UtilsJS.enumStringToValue(WiredNetwork.DisplayMode, "WiredNetwork.DisplayMode", settings.displayMode, WiredNetwork.DisplayMode.DisplayNone)
     property bool onlyDisplayConnected: true
     property bool hideIfNoneConnected: true
