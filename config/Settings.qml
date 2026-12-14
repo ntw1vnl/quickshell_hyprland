@@ -11,6 +11,12 @@ Singleton {
     property alias location: adapter.location
     property alias bar: adapter.bar
     property alias style: adapter.style
+    property alias wallpaper: adapter.wallpaper
+    property alias logoutMenu: adapter.logoutMenu
+    property alias lockScreen: adapter.lockScreen
+    property alias wallpaperSelector: adapter.wallpaperSelector
+    property alias notifications: adapter.notifications
+    property alias osd: adapter.osd
 
     property Theme theme: Style.getThemeByName(style.theme, style.customThemes)
 
@@ -31,6 +37,7 @@ Singleton {
             id: adapter
 
             property JsonObject battery: JsonObject {
+                property bool notifyLowBattery: true
                 property real warningTreshold: 0.25
                 property real criticalTreshold: 0.10
                 property real urgentTreshold: 0.03
@@ -44,7 +51,8 @@ Singleton {
                 property string latitude
                 property string longitude
             }
-            property JsonObject modules: JsonObject {
+            property JsonObject bar: JsonObject {
+                property bool enabled: false
                 property JsonObject clock: JsonObject {
                     property string format: "ddd dd - hh:mm"
                     property list<string> leftClickedCmd
@@ -113,6 +121,24 @@ Singleton {
             property JsonObject style: JsonObject {
                 property string theme: "catpuccin-mocha"
                 property list<var> customThemes
+            }
+            property JsonObject wallpaper: JsonObject {
+                property bool enabled: true
+            }
+            property JsonObject logoutMenu: JsonObject {
+                property bool enabled: true
+            }
+            property JsonObject lockScreen: JsonObject {
+                property bool enabled: true
+            }
+            property JsonObject wallpaperSelector: JsonObject {
+                property bool enabled: true
+            }
+            property JsonObject notifications: JsonObject {
+                property bool enabled: true
+            }
+            property JsonObject osd: JsonObject {
+                property bool enabled: true
             }
         }
     }

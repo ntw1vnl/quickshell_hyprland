@@ -42,6 +42,10 @@ PanelWindow {
         Utils.Globals.wpSelector = root;
     }
 
+    Component.onDestruction: {
+        Utils.Globals.wpSelector = null;
+    }
+
     QtObject {
         id: internal
 

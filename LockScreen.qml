@@ -22,6 +22,10 @@ WlSessionLock {
         Utils.Globals.lockScreen = root;
     }
 
+    Component.onDestruction: {
+        Utils.Globals.lockScreen = null;
+    }
+
     property PamContext pam: PamContext {
         id: pam
 

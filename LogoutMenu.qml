@@ -34,6 +34,10 @@ PanelWindow {
         Utils.Globals.logoutMenu = root;
     }
 
+    Component.onDestruction: {
+        Utils.Globals.logoutMenu = null;
+    }
+
     function close() {
         root.visible = false;
     }
@@ -94,7 +98,10 @@ PanelWindow {
             display: "Lock",
             icon: "lock",
             action: function () {
-                Utils.Globals.lockScreen.locked = true;
+                const lockScreen = Utils.Globals.lockScreen;
+                if (lockScreen) {
+                    lockScreen.locked = true;
+                }
             }
         },
         {

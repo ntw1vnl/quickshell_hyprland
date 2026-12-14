@@ -26,6 +26,7 @@
     ]
   },
   "battery": {
+    "notifyLowBattery": true,
     "warningTreshold": 0.25,
     "criticalTreshold": 0.10,
     "urgentTreshold": 0.03,
@@ -36,6 +37,7 @@
     }
   },
   "bar": {
+    "enabled": true,
     "clock": {
       "format": "ddd dd - hh:mm"
     },
@@ -104,5 +106,23 @@
         "myshell-nightlight-toggle"
       ]
     }
+  },
+  "wallpaper": {
+    "enabled": true
+  },
+  "logoutMenu": {
+    "enabled": true
+  },
+  "lockScreen": {
+    "enabled": true
+  },
+  "wallpaperSelector": {
+    "enabled": true
+  },
+  "notifications": {
+    "enabled": true
+  },
+  "osd": {
+    "enabled": true
   }
 }

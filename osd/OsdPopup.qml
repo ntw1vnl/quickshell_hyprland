@@ -4,9 +4,10 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 
-import qs.widgets as Widgets
 import qs.config as Config
+import qs.services as Services
 import qs.utils as Utils
+import qs.widgets as Widgets
 
 PanelWindow {
     id: root
@@ -26,12 +27,25 @@ PanelWindow {
     color: "transparent"
     visible: false
 
-    property alias content: contentLoader.sourceComponent
-    property alias contentLoaderSource: contentLoader.source
-
     function display() {
         visible = true;
         timer.restart();
+    }
+
+    Connections {
+        target: Services.AudioService
+        function onDisplayOsdRequested() {
+            contentLoader.source = "OsdVolume.qml";
+            root.display();
+        }
+    }
+
+    Connections {
+        target: Services.BrightnessService
+        function onDisplayOsdRequested() {
+            contentLoader.source = "OsdBrightness.qml";
+            root.display();
+        }
     }
 
     Timer {
@@ -50,10 +64,9 @@ PanelWindow {
         color: Config.Settings.theme.palette.background
         border.width: 2
         border.color: Config.Settings.theme.palette.border
+        radius: Config.Style.buttonRadius
 
-        implicitWidth: 380//content.implicitWidth + leftPadding + rightPadding
-        // implicitWidth: Math.min(content.implicitWidth + leftPadding + rightPadding, maxWidth)
-        // implicitHeight: content.implicitHeight + content.anchors.margins * 2
+        implicitWidth: 380
         implicitHeight: contentLoader.implicitHeight + 24
 
         Loader {
@@ -65,30 +78,5 @@ PanelWindow {
             anchors.rightMargin: 16
             anchors.verticalCenter: parent.verticalCenter
         }
-
-        // Column {
-        //     id: content
-        //     anchors.fill: parent
-        //     anchors.margins: 8
-        //     spacing: 8
-        //
-        //     Widgets.Text {
-        //         id: title
-        //         text: root.text
-        //         width: parent.width
-        //         wrapMode: Text.Wrap
-        //         font.pointSize: 11
-        //     }
-        //
-        //     // Widgets.Text {
-        //     //     id: body
-        //     //     width: parent.width
-        //     //     visible: text != ""
-        //     //     text: root.notification.body
-        //     //     wrapMode: Text.Wrap
-        //     //     font.bold: false
-        //     //     font.pointSize: 11
-        //     // }
-        // }
     }
 }
