@@ -14,7 +14,7 @@ ProgressBar {
         implicitHeight: root.implicitHeight
         implicitWidth: root.implicitWidth
         color: Config.Settings.theme.palette.surface
-        radius: 0
+        radius: Config.Style.buttonRadius
     }
 
     contentItem: Item {
@@ -25,7 +25,7 @@ ProgressBar {
             width: root.visualPosition * parent.width
             height: parent.height
             color: Config.Settings.theme.palette.primary
-            radius: 0
+            radius: Config.Style.buttonRadius
         }
     }
 }

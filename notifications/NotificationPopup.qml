@@ -14,7 +14,10 @@ Rectangle {
 
     property real iconSize: 32
 
+    implicitWidth: 380
+    implicitHeight: content.implicitHeight + content.anchors.margins * 2
     color: Config.Settings.theme.palette.background
+    radius: Config.Style.buttonRadius
     border.width: 2
     border.color: {
         switch (notification.urgency) {
@@ -26,9 +29,6 @@ Rectangle {
             return Config.Settings.theme.palette.danger;
         }
     }
-
-    implicitWidth: 380
-    implicitHeight: content.implicitHeight + content.anchors.margins * 2
 
     TapHandler {
         onTapped: {
