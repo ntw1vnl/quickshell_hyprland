@@ -8,7 +8,7 @@ import Quickshell.Services.Pipewire
 Singleton {
     id: root
 
-    property real volumeStep: 0.05
+    property real volumeStep: 0.02
     property real fineVolumeStep: 0.01
 
     readonly property var sink: Pipewire.defaultAudioSink
@@ -49,7 +49,7 @@ Singleton {
             volume = 1;
         }
         root.audioNode.volume = volume;
-        root.displayOsdRequested()
+        root.displayOsdRequested();
     }
 
     function toggleMute() {
@@ -57,6 +57,6 @@ Singleton {
             return;
         }
         root.audioNode.muted = !root.audioNode.muted;
-        root.displayOsdRequested()
+        root.displayOsdRequested();
     }
 }
