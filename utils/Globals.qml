@@ -11,4 +11,5 @@ Singleton {
     property PanelWindow bar
     property Switchable centerSwitchable
     property PanelWindow logoutMenu
+    property PanelWindow wpSelector
 }

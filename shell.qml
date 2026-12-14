@@ -6,6 +6,7 @@ import "config"
 import "notifications"
 import "osd"
 import "services"
+import "wallpaper"
 
 ShellRoot {
     id: root
@@ -22,6 +23,10 @@ ShellRoot {
     Bar {}
 
     LogoutMenu {}
+
+    Wallpaper {}
+
+    WallpaperSelector {}
 
     BatteryNotifier {}
 

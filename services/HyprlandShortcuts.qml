@@ -22,6 +22,18 @@ QtObject {
         }
     }
 
+    property GlobalShortcut toggleWallpaperSelector: GlobalShortcut {
+        description: "Toggles wallpaper selector"
+        name: "toggleWallpaperSelector"
+        onPressed: {
+            const obj = Utils.Globals.wpSelector;
+            if (!obj) {
+                return;
+            }
+            obj.visible = !obj.visible;
+        }
+    }
+
     property GlobalShortcut toggleBarShortcut: GlobalShortcut {
         description: "Toggles bar visibility"
         name: "toggleBar"
