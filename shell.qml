@@ -21,43 +21,23 @@ ShellRoot {
         }
     }
 
+    IpcManager {
+        id: ipcManager
+    }
+
     HyprlandShortcuts {
         id: hyprlandShortcuts
     }
 
-    IpcHandlers {}
-
-    Loader {
+    BarHandler {
+        id: barHandler
         active: Settings.bar.enabled
-        sourceComponent: Variants {
-            model: Quickshell.screens
-
-            Bar {
-                id: bar
-                required property ShellScreen modelData
-                screen: modelData
-
-                function isDisplayedOnCurrenScreen() {
-                    //INFO: somehow the current monitor focused state is false even though the monitor's active workspace is focused
-                    return Hyprland.monitorFor(bar.screen).activeWorkspace.focused;
-                }
-
-                Connections {
-                    target: hyprlandShortcuts
-                    function onToggleBarVisibilityRequested() {
-                        if (bar.isDisplayedOnCurrenScreen()) {
-                            bar.visible = !bar.visible;
-                        }
-                    }
-                    function onDisplayNextCenterModuleRequested() {
-                        if (bar.isDisplayedOnCurrenScreen()) {
-                            bar.centerSwitchableModule.displayNext();
-                        }
-                    }
-                }
-            }
-        }
     }
+
+    // function isDisplayedOnCurrenScreen() {
+    //     //INFO: somehow the current monitor focused state is false even though the monitor's active workspace is focused
+    //     return Hyprland.monitorFor(bar.screen).activeWorkspace.focused;
+    // }
 
     Loader {
         active: Settings.wallpaper.enabled

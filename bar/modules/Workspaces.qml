@@ -5,12 +5,15 @@ import QtQuick
 
 import qs.widgets as Widgets
 import qs.config as Config
+import qs.config.modules
 
 Widgets.Chip {
     id: root
 
     property real delegateSize: height - padding * 2
     enableHover: false
+
+    property WorkspacesCfg settings
 
     component WorkspaceButton: Widgets.Chip {
         id: workspaceButton

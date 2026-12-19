@@ -2,10 +2,10 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Quickshell
-import Quickshell.Io
 import Quickshell.Networking
 
 import qs.config as Config
+import qs.config.modules
 import qs.utils as Utils
 import qs.widgets as Widgets
 
@@ -14,24 +14,12 @@ import "root:/utils/Utils.js" as UtilsJS
 Widgets.Chip {
     id: root
 
-    enum DisplayMode {
-        DisplayName,
-        DisplayNone
-    }
-
-    enum DisplayNameStyle {
-        DisplayNameText,
-        DisplayNameChip
-    }
-
     padding: 4
     enableHover: true
 
-    readonly property JsonObject settings: Config.Settings.bar.wifi
+    property WifiCfg settings
     readonly property WifiDevice device: Networking.devices.values.find(device => device.type === DeviceType.Wifi) ?? null
     readonly property WifiNetwork network: device?.networks.values.find(network => network.connected == true) ?? null
-    property int displayMode: UtilsJS.enumStringToValue(Wifi.DisplayMode, "Wifi.DisplayMode", settings.displayMode, Wifi.DisplayMode.DisplayNone)
-    property int displayNameStyle: UtilsJS.enumStringToValue(Wifi.DisplayNameStyle, "Wifi.DisplayNameStyle", settings.displayNameStyle, Wifi.DisplayNameStyle.DisplayNameText)
 
     onLeftClicked: {
         if (!settings.leftClickedCmd || settings.leftClickedCmd.length == 0) {
@@ -72,7 +60,7 @@ Widgets.Chip {
         Widgets.Text {
             anchors.verticalCenter: parent.verticalCenter
             text: root.network?.name ?? ""
-            visible: root.displayMode != Wifi.DisplayMode.DisplayNone && root.network && (root.network.connected || root.network.state == ConnectionState.Connecting)
+            visible: root.settings.displayMode != WifiCfg.DisplayMode.DisplayNone && root.network && (root.network.connected || root.network.state == ConnectionState.Connecting)
         }
     }
 
@@ -88,7 +76,7 @@ Widgets.Chip {
                 switch (root.device.state) {
                 case ConnectionState.Connecting:
                 case ConnectionState.Connected:
-                    return Utils.MaterialIcons.getWifiConnectedIcon(root.network.signalStrength);
+                    return Utils.MaterialIcons.getWifiConnectedIcon(root.network?.signalStrength);
                 case ConnectionState.Disconnected:
                 case ConnectionState.Disconnecting:
                     return "signal_wifi_statusbar_not_connected";
@@ -103,13 +91,13 @@ Widgets.Chip {
             anchors.verticalCenter: parent.verticalCenter
             width: item ? item.implicitWidth : 0
             sourceComponent: {
-                if (root.displayMode != Wifi.DisplayMode.DisplayName) {
+                if (root.settings.displayMode != WifiCfg.DisplayMode.DisplayName) {
                     return undefined;
                 }
-                switch (root.displayNameStyle) {
-                case Wifi.DisplayNameStyle.DisplayNameChip:
+                switch (root.settings.displayNameStyle) {
+                case WifiCfg.DisplayNameStyle.DisplayNameChip:
                     return wifiNameChip;
-                case Wifi.DisplayNameStyle.DisplayNameText:
+                case WifiCfg.DisplayNameStyle.DisplayNameText:
                     return wifiNameText;
                 }
             }

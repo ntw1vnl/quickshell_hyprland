@@ -5,6 +5,7 @@ import Quickshell
 import Quickshell.Io
 
 import qs.config as Config
+import qs.config.modules
 import qs.services as Services
 import qs.utils as Utils
 import qs.widgets as Widgets
@@ -14,17 +15,6 @@ import "root:/utils/Utils.js" as UtilsJS
 Widgets.Chip {
     id: root
 
-    enum DeviceDisplayMode {
-        DeviceDisplayFull,
-        DeviceDisplayIconOnly,
-        DeviceDisplayNone
-    }
-
-    enum DisplayMode {
-        DisplayFull,
-        DisplayIconOnly
-    }
-
     enum DeviceType {
         Bluetooth,
         Hdmi,
@@ -32,11 +22,8 @@ Widgets.Chip {
         Usb
     }
 
-    readonly property JsonObject settings: Config.Settings.bar.volume
+    property VolumeCfg settings
     readonly property DeviceInfo deviceInfo: DeviceInfo {}
-
-    property int deviceDisplayMode: UtilsJS.enumStringToValue(Volume.DeviceDisplayMode, "Volume.DeviceDisplayMode", settings.deviceDisplayMode, Volume.DeviceDisplayMode.DeviceDisplayIconOnly)
-    property int displayMode: UtilsJS.enumStringToValue(Volume.DisplayMode, "Volume.DisplayMode", settings.displayMode, Volume.DisplayMode.DisplayFull)
 
     enableHover: true
 
@@ -119,7 +106,7 @@ Widgets.Chip {
 
             Widgets.Text {
                 anchors.verticalCenter: parent.verticalCenter
-                visible: root.deviceDisplayMode == Volume.DeviceDisplayMode.DeviceDisplayFull
+                visible: root.settings.deviceDisplayMode == VolumeCfg.DeviceDisplayMode.DeviceDisplayFull
                 color: chip.foreground
                 text: chip.name
                 font.pointSize: 10
@@ -171,14 +158,14 @@ Widgets.Chip {
         Widgets.Text {
             id: levelLabel
             anchors.verticalCenter: parent.verticalCenter
-            visible: root.displayMode != Volume.DisplayIconOnly && Services.AudioService.audioNode != null
+            visible: root.settings.displayMode != VolumeCfg.DisplayMode.DisplayIconOnly && Services.AudioService.audioNode != null
             text: Utils.Display.formatPercentage(Services.AudioService.volume)
         }
 
         AudioDeviceChip {
             name: root.deviceInfo.name
             deviceType: root.deviceInfo.deviceType
-            visible: root.deviceDisplayMode != Volume.DeviceDisplayMode.DeviceDisplayNone && root.deviceInfo.deviceType != Volume.DeviceType.SoundCard
+            visible: root.settings.deviceDisplayMode != VolumeCfg.DeviceDisplayMode.DeviceDisplayNone && root.deviceInfo.deviceType != Volume.DeviceType.SoundCard
         }
     }
 }

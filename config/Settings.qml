@@ -22,10 +22,13 @@ Singleton {
 
     readonly property ColorPalette colors: theme?.palette ?? Style.defaultTheme.palette
 
+    property BarSettings defaultBarCfg
+    property list<BarSettings> perMonitorBarCfg
+
     signal configLoaded
 
     FileView {
-        path: `${Quickshell.shellDir}/config.json`
+        path: Quickshell.shellPath("config.json")
         watchChanges: true
         onFileChanged: reload()
 
@@ -35,6 +38,45 @@ Singleton {
 
         JsonAdapter {
             id: adapter
+
+            property JsonObject bar: JsonObject {
+                property bool enabled: true
+                property var defaultBar //obj
+                property var perMonitor //array
+
+                onDefaultBarChanged: {
+                    const str = JSON.stringify(defaultBar);
+                    const normalized = JSON.parse(str);
+                    if (!normalized || typeof normalized !== "object") {
+                        console.error(`Unexpected value for 'defaultBar' : ${str}`);
+                        return;
+                    }
+                    const cfg = BarJsonParser.parseBarObj(normalized);
+                    if (!cfg) {
+                        console.error(`error parsing bar config`);
+                        return;
+                    }
+                    if (cfg.name === "") {
+                        cfg.name = "default";
+                    }
+                    root.defaultBarCfg = cfg;
+                }
+
+                onPerMonitorChanged: {
+                    const str = JSON.stringify(perMonitor);
+                    const normalized = JSON.parse(str);
+                    if (!normalized || !Array.isArray(normalized)) {
+                        console.error(`Error parsing 'bar' configuration : 'perMonitor' value is expected to be of array type.`);
+                        return;
+                    }
+                    for (let i = 0; i < normalized.length; i++) {
+                        const cfg = BarJsonParser.parseBarObj(normalized[i]);
+                        if (cfg) {
+                            root.perMonitorBarCfg.push(cfg);
+                        }
+                    }
+                }
+            }
 
             property JsonObject battery: JsonObject {
                 property bool notifyLowBattery: true
@@ -50,73 +92,6 @@ Singleton {
             property JsonObject location: JsonObject {
                 property string latitude
                 property string longitude
-            }
-            property JsonObject bar: JsonObject {
-                property bool enabled: false
-                property JsonObject clock: JsonObject {
-                    property string format: "ddd dd - hh:mm"
-                    property list<string> leftClickedCmd
-                }
-                property JsonObject updates: JsonObject {
-                    property list<string> leftClickedCmd
-                    property list<string> rightClickedCmd
-                    property int minTreshold: 0
-                    property int warningTreshold: 25
-                    property int criticalTreshold: 50
-                }
-                property JsonObject bluetooth: JsonObject {
-                    property string displayMode: "DisplayIconOnly"
-                    property bool batteryLevelAsBackground: true
-                    property list<string> leftClickedCmd
-                    property list<string> rightClickedCmd
-                    // expected array of Objects as :
-                    // {
-                    //  "pattern": "regex",
-                    //  "alias": "replacement"
-                    // }
-                    property list<var> deviceAliases
-                }
-                property JsonObject wifi: JsonObject {
-                    property string displayMode: "DisplayNone"
-                    property string displayNameStyle: "DisplayNameChip"
-                    property list<string> leftClickedCmd
-                    property list<string> rightClickedCmd
-                }
-                property JsonObject wiredNetwork: JsonObject {
-                    property string displayMode: "DisplayNone"
-                    property list<string> leftClickedCmd
-                    property list<string> rightClickedCmd
-                }
-                property JsonObject wireguard: JsonObject {
-                    property string displayMode: "DisplayAll"
-                    property bool displayOnlyActiveConnections: false
-                    property string displayPattern
-                    property list<string> preferredConnections
-                    property list<string> leftClickedCmd
-                    property list<string> rightClickedCmd
-                }
-                property JsonObject volume: JsonObject {
-                    property string displayMode: "DisplayIconOnly"
-                    property string deviceDisplayMode: "DeviceDisplayIconOnly"
-                    property list<string> leftClickedCmd
-                }
-                property JsonObject battery: JsonObject {
-                    property string displayMode: "DisplayFull"
-                    property bool ignoreBluetoothDevices: false
-                    property list<string> leftClickedCmd
-                    property list<string> rightClickedCmd
-                }
-                property JsonObject mpris: JsonObject {
-                    property bool displayProgressBar: true
-                    property bool ignoreBrowsers: false
-                    property bool alwaysPrioritizeMediaPlayers: false
-                    property real maxDisplayTextWidth: 200
-                }
-                property JsonObject nightLight: JsonObject {
-                    property string displayMode: "DisplayProfileNotIdentity"
-                    property list<string> leftClickedCmd
-                    property list<string> rightClickedCmd
-                }
             }
             property JsonObject style: JsonObject {
                 property string theme: "catpuccin-mocha"

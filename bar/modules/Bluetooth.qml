@@ -3,9 +3,9 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Quickshell.Bluetooth as QSB
-import Quickshell.Io
 
 import qs.config as Config
+import qs.config.modules
 import qs.utils as Utils
 import qs.widgets as Widgets
 
@@ -14,20 +14,12 @@ import "root:/utils/Utils.js" as UtilsJS
 Widgets.Chip {
     id: root
 
-    enum DisplayMode {
-        DisplayFull, // name + icon + battery level
-        DisplayName, // name + icon
-        DisplayBattery, // icon + battery
-        DisplayIconOnly, // icon only
-        DisplayNone // display nothing
-    }
-
-    readonly property JsonObject settings: Config.Settings.bar.bluetooth
+    property BluetoothCfg settings
     readonly property QSB.BluetoothAdapter defaultAdapter: QSB.Bluetooth.defaultAdapter
     readonly property var devices: defaultAdapter?.devices
     readonly property var connectedDevices: devices?.values.filter(device => device.connected)
     readonly property int connectedDevicesCount: connectedDevices?.length ?? 0
-    property int displayMode: UtilsJS.enumStringToValue(Bluetooth.DisplayMode, "Bluetooth.DisplayMode", settings.displayMode, Bluetooth.DisplayMode.DisplayFull)
+
     property bool displayBatteryLevelBg: settings.batteryLevelAsBackground
     property var aliases: settings.deviceAliases
 
@@ -55,7 +47,8 @@ Widgets.Chip {
                 const regex = new RegExp(aliasPattern.pattern);
                 const match = name.match(regex);
                 if (match) {
-                    return aliasPattern.alias;
+                    const ret = aliasPattern.alias;
+                    return ret;
                 }
             }
             return undefined;
@@ -80,10 +73,10 @@ Widgets.Chip {
 
             Widgets.Text {
                 anchors.verticalCenter: parent.verticalCenter
-                visible: root.displayMode == Bluetooth.DisplayMode.DisplayFull || root.displayMode == Bluetooth.DisplayMode.DisplayName
+                visible: root.settings.displayMode == BluetoothCfg.DisplayMode.DisplayFull || root.settings.displayMode == BluetoothCfg.DisplayMode.DisplayName
                 color: chip.foreground
                 text: chip.name
-                font.pointSize: 10
+                font.pointSize: 9
             }
             Widgets.MaterialIcon {
                 anchors.verticalCenter: parent.verticalCenter
@@ -93,7 +86,7 @@ Widgets.Chip {
             }
             Widgets.Text {
                 anchors.verticalCenter: parent.verticalCenter
-                visible: chip.batteryAvailable && (root.displayMode == Bluetooth.DisplayMode.DisplayFull || root.displayMode == Bluetooth.DisplayMode.DisplayBattery)
+                visible: chip.batteryAvailable && (root.settings.displayMode == BluetoothCfg.DisplayMode.DisplayFull || root.settings.displayMode == BluetoothCfg.DisplayMode.DisplayBattery)
                 color: chip.foreground
                 text: Utils.Display.formatPercentage(chip.battery)
                 font.pointSize: 10
@@ -121,7 +114,7 @@ Widgets.Chip {
         Row {
             anchors.verticalCenter: parent.verticalCenter
             spacing: 4
-            visible: root.displayMode != Bluetooth.DisplayMode.DisplayNone
+            visible: root.settings.displayMode != BluetoothCfg.DisplayMode.DisplayNone
             Repeater {
                 model: root.connectedDevices
                 delegate: BluetoothDeviceChip {

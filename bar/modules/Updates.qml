@@ -2,16 +2,14 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Quickshell
-import Quickshell.Io
 
 import qs.config as Config
+import qs.config.modules
 import qs.services as Services
 import qs.widgets as Widgets
 
 Widgets.Chip {
     id: root
-
-    //TODO: Add DisplayMode enum for more configuration options
 
     enum Status {
         Normal,
@@ -19,7 +17,7 @@ Widgets.Chip {
         Critical
     }
 
-    readonly property JsonObject settings: Config.Settings.bar.updates
+    property UpdatesCfg settings
 
     rightPadding: 8
     visible: Services.UpdateHandler.kernelUpdateAvailable || Services.UpdateHandler.totalUpdatesCount > settings.minTreshold
