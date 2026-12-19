@@ -83,7 +83,7 @@ Widgets.Chip {
                 visible: root.displayMode == Bluetooth.DisplayMode.DisplayFull || root.displayMode == Bluetooth.DisplayMode.DisplayName
                 color: chip.foreground
                 text: chip.name
-                font.pointSize: 10
+                font.pointSize: 9
             }
             Widgets.MaterialIcon {
                 anchors.verticalCenter: parent.verticalCenter

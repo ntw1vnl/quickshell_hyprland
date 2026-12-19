@@ -17,6 +17,14 @@ Widgets.Chip {
     property string activeToplevelTitle: Hyprland.activeToplevel?.title ?? ""
     property bool activeToplevelOnCurrentWorkspace: Hyprland.activeToplevel?.workspace == Hyprland.focusedWorkspace
 
+    Component.onDestruction: {
+        console.log(`WindowInfo onDestruction : ${this}`);
+    }
+
+    onImplicitWidthChanged: {
+        console.log(`WindowInfo implicitWidth changed : ${implicitWidth}`);
+    }
+
     Connections {
         target: Hyprland
         function onActiveToplevelChanged() {

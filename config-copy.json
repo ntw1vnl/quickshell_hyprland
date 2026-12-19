@@ -1,0 +1,164 @@
+{
+  "style": {
+    "theme": "tokyo-night",
+    "customThemes": [
+      {
+        "name": "nord",
+        "isDark": "true",
+        "palette": {
+          "background": "#2e3440",
+          "surface": "#3b4252",
+          "surfaceRaised": "#4c566a",
+          "surfaceSunken": "#434c5e",
+          "textPrimary": "#eceff4",
+          "textSecondary": "#e5e9f0",
+          "textMuted": "#d8dee9",
+          "primary": "#8fbcbb",
+          "secondary": "#88c0d0",
+          "border": "#88c0d0",
+          "disabled": "#434c5e",
+          "success": "#a3be8c",
+          "warning": "#ebcb8b",
+          "danger": "#bf616a",
+          "info": "#88c0d0"
+        }
+      }
+    ]
+  },
+  "battery": {
+    "notifyLowBattery": true,
+    "warningTreshold": 0.25,
+    "criticalTreshold": 0.10,
+    "urgentTreshold": 0.03,
+    "notifier": {
+      "warningIntervalSecs": 600,
+      "criticalIntervalSecs": 60,
+      "urgentIntervalSecs": 20
+    }
+  },
+  "enableBar": true,
+  "bar": {
+    "modules": {
+      "left": [
+        {
+          "type": "workspaces"
+        },
+        {
+          "type": "mpris",
+          "displayProgressBar": true,
+          "ignoreBrowsers": false,
+          "alwaysPrioritizeMediaPlayers": true,
+          "maxDisplayTextWidth": 200
+        }
+      ],
+      "center": [
+        {
+          "type": "stack",
+          "name": "center",
+          "modules": [
+            {
+              "type": "clock",
+              "format": "ddd dd - hh:mm"
+            },
+            {
+              "type": "windowInfo"
+            },
+            {
+              "type": "weather"
+            }
+          ]
+        }
+      ],
+      "right": [
+        {
+          "type": "nightlight",
+          "displayMode": "DisplayProfileNotIdentity",
+          "leftClickedCmd": [
+            "myshell-nightlight-toggle"
+          ]
+        },
+        {
+          "type": "updates",
+          "leftClickedCmd": [
+            "myshell-update-packages"
+          ],
+          "minTreshold": 15
+        },
+        {
+          "type": "volume",
+          "displayMode": "DisplayIconOnly",
+          "deviceDisplayMode": "DeviceDisplayIconOnly",
+          "leftClickedCmd": [
+            "myshell-launch-or-focus-tui",
+            "wiremix"
+          ]
+        },
+        {
+          "type": "bluetooth",
+          "displayMode": "DisplayIconOnly",
+          "batteryLevelAsBackground": true,
+          "leftClickedCmd": [
+            "myshell-launch-bluetooth"
+          ],
+          "deviceAliases": [
+            {
+              "pattern": ".*WH-1000XM3",
+              "alias": "Sony"
+            },
+            {
+              "pattern": "Stadia.*",
+              "alias": "Stadia"
+            }
+          ]
+        },
+        {
+          "type": "wifi",
+          "displayMode": "DisplayNone",
+          "displayNameStyle": "DisplayNameText",
+          "leftClickedCmd": [
+            "myshell-launch-wifi"
+          ]
+        },
+        {
+          "type": "wiredNetwork",
+          "displayMode": "DisplayNone"
+        },
+        {
+          "type": "wireguard",
+          "displayMode": "DisplayPreferred",
+          "displayOnlyActiveConnections": false,
+          "displayPattern": "^\\w+",
+          "preferredConnections": [
+            "de-fra-wg-001"
+          ]
+        },
+        {
+          "type": "systemTray"
+        },
+        {
+          "type": "battery",
+          "displayMode": "DisplayIconOnly",
+          "ignoreBluetoothDevices": true
+        }
+      ]
+    }
+  },
+  "wallpaper": {
+    "enabled": true
+  },
+  "logoutMenu": {
+    "enabled": true
+  },
+  "lockScreen": {
+    "enabled": true
+  },
+  "wallpaperSelector": {
+    "enabled": true
+  },
+  "notifications": {
+    "enabled": true
+  },
+  "osd": {
+    "enabled": true
+  }
+}

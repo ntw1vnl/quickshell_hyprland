@@ -18,6 +18,14 @@ Widgets.Chip {
 
     property var data
 
+    Component.onDestruction: {
+        console.log(`weather on destruction : ${root}`);
+    }
+
+    onImplicitWidthChanged: {
+        console.log(`weather implicitWidth changed : ${implicitWidth}`);
+    }
+
     component TextWithUnit: Row {
         id: row
         spacing: 2

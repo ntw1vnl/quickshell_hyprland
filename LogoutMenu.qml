@@ -16,6 +16,9 @@ PanelWindow {
 
     exclusionMode: ExclusionMode.Ignore
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
+    BackgroundEffect.blurRegion: Region {
+        item: root.contentItem
+    }
 
     anchors {
         top: true
@@ -29,6 +32,8 @@ PanelWindow {
     screen: Utils.HyprlandUtils.getFocusedScreen()
 
     color: UtilsJS.addAlpha(Config.Settings.theme.palette.background, 0.9)
+
+    // color: "transparent"//UtilsJS.addAlpha(Config.Settings.theme.palette.background, 0.9)
 
     Component.onCompleted: {
         Utils.Globals.logoutMenu = root;

@@ -1,8 +1,9 @@
 import QtQuick
 import Quickshell.Io
-import Quickshell
 
-import "./" as Services
+// import "./" as Services
+import qs.services as Services
+import qs.utils as Utils
 
 QtObject {
     id: root
@@ -11,6 +12,33 @@ QtObject {
         target: "nightlight"
         function refreshStatus(): void {
             Services.NightLightService.refreshStatus();
+        }
+    }
+
+    property IpcHandler display: IpcHandler {
+        target: "display"
+
+        function lockscreen(): void {
+            const obj = Utils.Globals.lockScreen;
+            if (obj) {
+                obj.locked = true;
+            }
+        }
+
+        function logoutmenu(): void {
+            const obj = Utils.Globals.logoutMenu;
+            if (obj) {
+                obj.visible = !obj.visible;
+            }
+        }
+
+        function wallpaper(type: string): void {
+            if (type === "grid") {
+                const obj = Utils.Globals.wpSelector;
+                if (obj) {
+                    obj.visible = !obj.visible;
+                }
+            }
         }
     }
 

@@ -19,6 +19,10 @@ Widgets.Chip {
     readonly property string defaultFormat: "ddd dd - hh:mm"
     property string format: settings.format ?? defaultFormat
 
+    Component.onDestruction: {
+        console.log(`clock on destruction : ${root}`);
+    }
+
     content: Widgets.Text {
         id: text
         verticalAlignment: Text.AlignVCenter

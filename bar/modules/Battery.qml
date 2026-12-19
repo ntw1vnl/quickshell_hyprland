@@ -34,6 +34,10 @@ Widgets.Chip {
 
     enableHover: true
 
+    Component.onDestruction: {
+        console.log(`battery on destruction : ${root}`)
+    }
+
     onLeftClicked: {
         if (!settings.leftClickedCmd || settings.leftClickedCmd.length == 0) {
             Utils.Globals.logoutMenu.visible = true;

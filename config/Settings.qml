@@ -52,6 +52,11 @@ Singleton {
                 property string longitude
             }
             property JsonObject bar: JsonObject {
+                property JsonObject modules: JsonObject {
+                    property list<var> left
+                    property list<var> center
+                    property list<var> right
+                }
                 property bool enabled: false
                 property JsonObject clock: JsonObject {
                     property string format: "ddd dd - hh:mm"

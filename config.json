@@ -38,6 +38,33 @@
   },
   "bar": {
     "enabled": true,
+    "modules": {
+      "left": [
+        "workspaces",
+        "mpris"
+      ],
+      "center": [
+        {
+          "name": "center",
+          "modules": [
+            "clock",
+            "windowInfo",
+            "weather"
+          ]
+        }
+      ],
+      "right": [
+        "nightlight",
+        "updates",
+        "volume",
+        "bluetooth",
+        "wifi",
+        "wiredNetwork",
+        "wireguard",
+        "systemTray",
+        "battery"
+      ]
+    },
     "clock": {
       "format": "ddd dd - hh:mm"
     },
