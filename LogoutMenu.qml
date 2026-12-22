@@ -17,6 +17,9 @@ PanelWindow {
 
     exclusionMode: ExclusionMode.Ignore
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
+    BackgroundEffect.blurRegion: Region {
+        item: root.contentItem
+    }
 
     anchors {
         top: true
