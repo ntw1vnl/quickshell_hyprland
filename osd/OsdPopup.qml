@@ -23,7 +23,7 @@ PanelWindow {
     implicitHeight: rect.implicitHeight
     implicitWidth: rect.implicitWidth
     exclusionMode: ExclusionMode.Ignore
-    screen: Utils.HyprlandUtils.getFocusedScreen()
+    screen: Utils.HyprlandHelper.getFocusedScreen()
     color: "transparent"
     visible: false
 
