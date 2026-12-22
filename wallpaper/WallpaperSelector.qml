@@ -25,7 +25,7 @@ PanelWindow {
 
     visible: false
     focusable: visible
-    screen: Utils.HyprlandUtils.getFocusedScreen()
+    screen: Utils.HyprlandHelper.getFocusedScreen()
 
     color: UtilsJS.addAlpha(Config.Settings.theme.palette.background, 0.9)
 
