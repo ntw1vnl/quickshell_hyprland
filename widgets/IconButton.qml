@@ -39,7 +39,7 @@ Button {
         }
         Widgets.Text {
             anchors.verticalCenter: parent.verticalCenter
-            leftPadding: root.indicator.width + root.spacing
+            leftPadding: (root.indicator ? root.indicator.width : 0) + root.spacing
             verticalAlignment: Text.AlignVCenter
             horizontalAlignment: Text.AlignHCenter
             elide: Text.ElideRight

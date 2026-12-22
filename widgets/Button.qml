@@ -1,10 +1,10 @@
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Controls as QQC
 
 import qs.widgets as Widgets
 import qs.config as Config
 
-Button {
+QQC.Button {
     id: root
 
     property int size: Config.Style.Size.Medium
@@ -25,7 +25,7 @@ Button {
     property color bgColor: implicitBgColor()
 
     contentItem: Widgets.Text {
-        leftPadding: root.indicator.width + root.spacing
+        leftPadding: (root.indicator ? root.indicator.width : 0) + root.spacing
         verticalAlignment: Text.AlignVCenter
         horizontalAlignment: Text.AlignHCenter
         elide: Text.ElideRight
