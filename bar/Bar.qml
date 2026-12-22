@@ -157,12 +157,6 @@ PanelWindow {
         ModuleRepeater {
             moduleList: root.barSettings?.leftModules ?? []
         }
-        Widgets.Button {
-            text: "reload"
-            onClicked: {
-                Quickshell.reload(true);
-            }
-        }
     }
 
     Row {
