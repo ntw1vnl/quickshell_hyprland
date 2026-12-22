@@ -2,10 +2,10 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Quickshell
-import Quickshell.Io
 import Quickshell.Networking
 
 import qs.config as Config
+import qs.config.modules
 import qs.widgets as Widgets
 
 import "root:/utils/Utils.js" as UtilsJS
@@ -13,18 +13,12 @@ import "root:/utils/Utils.js" as UtilsJS
 Widgets.Chip {
     id: root
 
-    enum DisplayMode {
-        DisplayName,
-        DisplayNone
-    }
-
     padding: 4
     enableHover: true
 
     readonly property list<WiredDevice> devices: Networking.devices.values.filter(device => device.type === DeviceType.Wired)
 
-    readonly property JsonObject settings: Config.Settings.bar.network
-    property int displayMode: UtilsJS.enumStringToValue(WiredNetwork.DisplayMode, "WiredNetwork.DisplayMode", settings.displayMode, WiredNetwork.DisplayMode.DisplayNone)
+    property WiredNetworkCfg settings
     property bool onlyDisplayConnected: true
     property bool hideIfNoneConnected: true
 
@@ -80,12 +74,12 @@ Widgets.Chip {
         Row {
             anchors.verticalCenter: parent.verticalCenter
             spacing: 4
-            visible: root.displayMode != Bluetooth.DisplayMode.DisplayNone
+            visible: root.settings.displayMode != WiredNetworkCfg.DisplayMode.DisplayNone
             Repeater {
                 model: root.devices
                 delegate: WiredConnectionChip {
                     required property var modelData
-                    name: modelData.network.name
+                    name: modelData.network?.name ?? ""
                     connected: modelData.connected
                     visible: root.onlyDisplayConnected ? connected : true
                 }

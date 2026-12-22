@@ -28,7 +28,7 @@
   "battery": {
     "notifyLowBattery": true,
     "warningTreshold": 0.25,
-    "criticalTreshold": 0.10,
+    "criticalTreshold": 0.1,
     "urgentTreshold": 0.03,
     "notifier": {
       "warningIntervalSecs": 600,
@@ -37,102 +37,122 @@
     }
   },
   "bar": {
-    "enabled": true,
-    "modules": {
-      "left": [
-        "workspaces",
-        "mpris"
-      ],
-      "center": [
-        {
-          "name": "center",
-          "modules": [
-            "clock",
-            "windowInfo",
-            "weather"
+    "enabled": "true",
+    "defaultBar": {
+      "duplicateOnAllMonitors": true,
+      "modules": {
+        "left": [
+          {
+            "type": "workspaces"
+          },
+          {
+            "type": "mpris",
+            "displayProgressBar": true,
+            "ignoreBrowsers": false,
+            "alwaysPrioritizeMediaPlayers": true,
+            "maxDisplayTextWidth": 200
+          }
+        ],
+        "center": [
+          {
+            "type": "stack",
+            "name": "center",
+            "modules": [
+              {
+                "type": "clock",
+                "format": "ddd dd - hh:mm"
+              },
+              {
+                "type": "windowinfo"
+              },
+              {
+                "type": "weather"
+              }
+            ]
+          }
+        ],
+        "right": [
+          {
+            "type": "nightlight",
+            "displayMode": "DisplayProfileNotIdentity",
+            "leftClickedCmd": ["myshell-nightlight-toggle"]
+          },
+          {
+            "type": "updates",
+            "leftClickedCmd": ["myshell-update-packages"],
+            "minTreshold": 15
+          },
+          {
+            "type": "volume",
+            "leftClickedCmd": ["myshell-launch-or-focus-tui", "wiremix"],
+            "displayMode": "DisplayIconOnly",
+            "deviceDisplayMode": "DeviceDisplayIconOnly"
+          },
+          {
+            "type": "bluetooth",
+            "leftClickedCmd": ["myshell-launch-bluetooth"],
+            "deviceAliases": [
+              {
+                "pattern": ".*WH-1000XM3",
+                "alias": "Sony"
+              },
+              {
+                "pattern": "Stadia.*",
+                "alias": "Stadia"
+              }
+            ],
+            "displayMode": "DisplayIconOnly",
+            "batteryLevelAsBackground": true
+          },
+          {
+            "type": "wifi",
+            "displayMode": "DisplayNone",
+            "displayNameStyle": "DisplayNameText",
+            "leftClickedCmd": ["myshell-launch-wifi"]
+          },
+          {
+            "type": "wirednetwork",
+            "displayMode": "DisplayNone",
+            "displayNameStyle": "DisplayNameText",
+            "leftClickedCmd": ["myshell-launch-wifi"]
+          },
+          {
+            "type": "wireguard",
+            "displayMode": "DisplayPreferred",
+            "displayOnlyActiveConnections": false,
+            "displayPattern": "^\\w+",
+            "preferredConnections": ["de-fra-wg-001"]
+          },
+          {
+            "type": "systemtray"
+          },
+          {
+            "type": "battery",
+            "displayMode": "DisplayIconOnly",
+            "ignoreBluetoothDevices": true
+          }
+        ]
+      }
+    },
+    "perMonitor": [
+      {
+        "name": "hdmi",
+        "screen": "HDMI-A-1",
+        "modules": {
+          "center": [
+            {
+              "type": "stack",
+              "name": "external_screen",
+              "modules": [
+                {
+                  "type": "clock"
+                }
+              ]
+            }
           ]
         }
-      ],
-      "right": [
-        "nightlight",
-        "updates",
-        "volume",
-        "bluetooth",
-        "wifi",
-        "wiredNetwork",
-        "wireguard",
-        "systemTray",
-        "battery"
-      ]
-    },
-    "clock": {
-      "format": "ddd dd - hh:mm"
-    },
-    "updates": {
-      "leftClickedCmd": [
-        "myshell-update-packages"
-      ],
-      "minTreshold": 15
-    },
-    "bluetooth": {
-      "displayMode": "DisplayIconOnly",
-      "batteryLevelAsBackground": true,
-      "leftClickedCmd": [
-        "myshell-launch-bluetooth"
-      ],
-      "deviceAliases": [
-        {
-          "pattern": ".*WH-1000XM3",
-          "alias": "Sony"
-        },
-        {
-          "pattern": "Stadia.*",
-          "alias": "Stadia"
-        }
-      ]
-    },
-    "wifi": {
-      "displayMode": "DisplayNone",
-      "displayNameStyle": "DisplayNameText",
-      "leftClickedCmd": [
-        "myshell-launch-wifi"
-      ]
-    },
-    "wiredNetwork": {
-      "displayMode": "DisplayNone"
-    },
-    "wireguard": {
-      "displayMode": "DisplayPreferred",
-      "displayOnlyActiveConnections": false,
-      "displayPattern": "^\\w+",
-      "preferredConnections": [
-        "de-fra-wg-001"
-      ]
-    },
-    "volume": {
-      "displayMode": "DisplayIconOnly",
-      "deviceDisplayMode": "DeviceDisplayIconOnly",
-      "leftClickedCmd": [
-        "myshell-launch-or-focus-tui",
-        "wiremix"
-      ]
-    },
-    "battery": {
-      "displayMode": "DisplayIconOnly",
-      "ignoreBluetoothDevices": true
-    },
-    "mpris": {
-      "displayProgressBar": true,
-      "ignoreBrowsers": false,
-      "alwaysPrioritizeMediaPlayers": true,
-      "maxDisplayTextWidth": 200
-    },
-    "nightLight": {
-      "displayMode": "DisplayProfileNotIdentity",
-      "leftClickedCmd": [
-        "myshell-nightlight-toggle"
-      ]
-    }
+      }
+    ]
   },
   "wallpaper": {
     "enabled": true

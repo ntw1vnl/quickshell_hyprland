@@ -1,5 +1,25 @@
 .pragma library
 
+function objHasArrayProperty(obj, propName) {
+  return obj.hasOwnProperty(propName) && Array.isArray(obj[propName]);
+}
+
+function objHasObjectProperty(obj, propName) {
+  return obj.hasOwnProperty(propName) && typeof obj[propName] === "object";
+}
+
+function objHasBoolProperty(obj, propName) {
+  return obj.hasOwnProperty(propName) && typeof obj[propName] === "boolean";
+}
+
+function objHasNumberProperty(obj, propName) {
+  return obj.hasOwnProperty(propName) && typeof obj[propName] === "number";
+}
+
+function objHasStringProperty(obj, propName) {
+  return obj.hasOwnProperty(propName) && typeof obj[propName] === "string";
+}
+
 function isThemeObjValid(jsonObj) {
   const keys = Object.keys(jsonObj);
   const expectedKeys = [

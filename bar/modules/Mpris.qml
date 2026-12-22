@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 
 import Quickshell
-import Quickshell.Io
 import Quickshell.Services.Mpris
 import Quickshell.Widgets
 import Quickshell.Hyprland
@@ -10,6 +9,7 @@ import QtQuick.Layouts
 
 import qs.widgets as Widgets
 import qs.config as Config
+import qs.config.modules
 import qs.services as Services
 
 Widgets.Chip {
@@ -23,15 +23,12 @@ Widgets.Chip {
     bottomPadding: 0
     visible: activePlayer != null
 
-    readonly property JsonObject settings: Config.Settings.bar.mpris
+    property MprisCfg settings
+
     readonly property MprisPlayer activePlayer: Services.MprisService.activePlayer
     readonly property DesktopEntry activePlayerDesktopEntry: Services.MprisService.getDesktopEntry(activePlayer)
     readonly property bool canGoNext: root.activePlayer?.canGoNext ?? false
     readonly property bool canGoPrevious: root.activePlayer?.canGoPrevious ?? false
-
-    property real maxDisplayTextWidth: settings.maxDisplayTextWidth
-    property bool displayProgessBar: settings.displayProgressBar
-    property bool ignoreBrowsers: settings.ignoreBrowsers
 
     onHoveredChanged: {
         internal.animateText = hovered;
@@ -113,7 +110,7 @@ Widgets.Chip {
 
         Item {
             Layout.fillHeight: true
-            Layout.maximumWidth: root.maxDisplayTextWidth
+            Layout.maximumWidth: root.settings.maxDisplayTextWidth
             Layout.preferredWidth: displayText.implicitWidth
 
             Item {
@@ -267,7 +264,7 @@ Widgets.Chip {
                 radius: height / 2
                 width: progressWidth
                 color: Config.Settings.colors.success
-                visible: root.displayProgessBar && progressSupported
+                visible: root.settings.displayProgressBar && progressSupported
 
                 readonly property bool progressSupported: root.activePlayer ? root.activePlayer.positionSupported && root.activePlayer.lengthSupported : false
                 readonly property real progressWidth: {

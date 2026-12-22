@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell.Hyprland
 
+import qs.config.modules
 import qs.widgets as Widgets
 
 Widgets.Chip {
@@ -14,6 +15,7 @@ Widgets.Chip {
 
     visible: activeToplevelOnCurrentWorkspace
 
+    property WindowInfoCfg settings
     property string activeToplevelTitle: Hyprland.activeToplevel?.title ?? ""
     property bool activeToplevelOnCurrentWorkspace: Hyprland.activeToplevel?.workspace == Hyprland.focusedWorkspace
 

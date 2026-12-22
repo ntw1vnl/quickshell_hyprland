@@ -2,9 +2,9 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Quickshell
-import Quickshell.Io
 
 import qs.config as Config
+import qs.config.modules
 import qs.utils as Utils
 import qs.widgets as Widgets
 import qs.services as Services
@@ -14,19 +14,13 @@ import "root:/utils/Utils.js" as UtilsJS
 Widgets.Chip {
     id: root
 
-    enum DisplayMode {
-        DisplayProfileNotIdentity,
-        DisplayAlways
-    }
-
-    readonly property JsonObject settings: Config.Settings.bar.nightLight
-    property int displayMode: UtilsJS.enumStringToValue(NightLight.DisplayMode, "NightLight.DisplayMode", settings.displayMode, NightLight.DisplayMode.DisplayProfileNotIdentity)
+    property NightLightCfg settings
 
     visible: {
-        switch (displayMode) {
-        case NightLight.DisplayMode.DisplayAlways:
+        switch (settings.displayMode) {
+        case NightLightCfg.DisplayMode.DisplayAlways:
             return true;
-        case NightLight.DisplayMode.DisplayProfileNotIdentity:
+        case NightLightCfg.DisplayMode.DisplayProfileNotIdentity:
             return !Services.NightLightService.isIdentityProfile;
         }
     }

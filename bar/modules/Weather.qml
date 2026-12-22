@@ -5,6 +5,7 @@ import Quickshell
 import Quickshell.Widgets
 import Quickshell.Io
 
+import qs.config.modules
 import qs.widgets as Widgets
 import qs.services as Services
 import qs.utils as Utils
@@ -17,6 +18,8 @@ Widgets.Chip {
     enableHover: true
 
     property var data
+
+    property WeatherCfg settings
 
     Component.onDestruction: {
         console.log(`weather on destruction : ${root}`);

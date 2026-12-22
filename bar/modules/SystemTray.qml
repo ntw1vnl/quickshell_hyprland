@@ -5,12 +5,15 @@ import Quickshell.Hyprland
 import Quickshell.Services.SystemTray
 
 import qs.widgets as Widgets
+import qs.config.modules
 import "./private" as Private
 
 Widgets.Chip {
     id: root
 
     visible: SystemTray.items.values.length > 0
+
+    property SystemTrayCfg settings
 
     readonly property bool popupVisible: activeMenu != null
     property var activeMenu: null

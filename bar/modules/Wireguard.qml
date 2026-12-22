@@ -5,6 +5,7 @@ import Quickshell
 import Quickshell.Io
 
 import qs.config as Config
+import qs.config.modules
 import qs.services as Services
 import qs.widgets as Widgets
 
@@ -13,13 +14,7 @@ import "root:/utils/Utils.js" as UtilsJS
 Widgets.Chip {
     id: root
 
-    enum DisplayMode {
-        DisplayAll, //Display all available wireguard connections
-        DisplayPreferred //Only display wireguard connections defined in "preferredConnections" array
-    }
-
-    readonly property JsonObject settings: Config.Settings.bar.wireguard
-    property int displayMode: UtilsJS.enumStringToValue(Wireguard.DisplayMode, "Wireguard.DisplayMode", settings.displayMode, Wireguard.DisplayMode.DisplayAll)
+    property WireguardCfg settings
     property string displayPattern: settings.displayPattern
     property bool displayOnlyActiveConnections: settings.displayOnlyActiveConnections
     property var wireguardConnections: Services.WireguardManager.connections
@@ -49,7 +44,7 @@ Widgets.Chip {
         readonly property bool isPreferredConnection: root.preferredConnections?.includes(name) ?? false
         height: root.height - root.padding * 2
         visible: {
-            if (root.displayMode == Wireguard.DisplayMode.DisplayPreferred && !isPreferredConnection) {
+            if (root.settings.displayMode == WireguardCfg.DisplayMode.DisplayPreferred && !isPreferredConnection) {
                 return false;
             }
             if (root.displayOnlyActiveConnections) {
