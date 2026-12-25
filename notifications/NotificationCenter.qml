@@ -20,6 +20,10 @@ PanelWindow {
     implicitWidth: 440
     implicitHeight: column.implicitHeight + 2 * column.anchors.margins
 
+    ListModel {
+        id: notificationModel
+    }
+
     NotificationServer {
         id: server
         actionsSupported: true
@@ -27,9 +31,17 @@ PanelWindow {
         bodyImagesSupported: true
         imageSupported: true
         onNotification: function (notification: Notification) {
-            console.log(`notification received: ${notification.body}`);
             notification.tracked = true;
-            var toto;
+            notification.closed.connect(function (reason) {
+                for (let i = 0; i < notificationModel.count; i++) {
+                    if (notificationModel.get(i).notification == notification) {
+                        notificationModel.remove(i, 1);
+                    }
+                }
+            });
+            notificationModel.insert(0, {
+                "notification": notification
+            });
         }
     }
 
@@ -41,10 +53,10 @@ PanelWindow {
         spacing: 8
 
         Repeater {
-            model: server.trackedNotifications
+            model: notificationModel
 
             delegate: NotificationPopup {
-                required property var modelData
+                required property Notification modelData
                 notification: modelData
                 anchors.right: parent.right
             }
