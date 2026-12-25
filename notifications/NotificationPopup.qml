@@ -40,11 +40,11 @@ Rectangle {
         interval: {
             switch (notification.urgency) {
             case NotificationUrgency.Low:
-                return 3000;
+                return 1000;
             case NotificationUrgency.Normal:
-                return 5000;
+                return 3000;
             case NotificationUrgency.Critical:
-                return 7000;
+                return 5000;
             }
         }
         running: true
