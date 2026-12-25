@@ -127,6 +127,8 @@ QtObject {
                 return parseWindowInfoSettings(obj);
             } else if (type == "weather") {
                 return parseWeatherSettings(obj);
+            } else if (type == "keyboardlayout") {
+                return parseKeyboardLayoutSettings(obj);
             }
             console.error(`Invalid 'type' value found : ${type}`);
         }
@@ -183,6 +185,14 @@ QtObject {
         }
         if (UtilsJS.objHasStringProperty("format")) {
             cfg.format = obj["format"];
+        }
+        return cfg;
+    }
+
+    function parseKeyboardLayoutSettings(obj) {
+        let cfg = createObject("modules/KeyboardLayoutCfg.qml");
+        if (!cfg) {
+            return null;
         }
         return cfg;
     }

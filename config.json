@@ -73,6 +73,9 @@
         ],
         "right": [
           {
+            "type": "keyboardlayout"
+          },
+          {
             "type": "nightlight",
             "displayMode": "DisplayProfileNotIdentity",
             "leftClickedCmd": ["myshell-nightlight-toggle"]

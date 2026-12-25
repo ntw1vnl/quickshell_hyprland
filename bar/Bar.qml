@@ -136,6 +136,11 @@ PanelWindow {
                 settings: modelData
             });
             return obj;
+        } else if (modelData instanceof ModulesCfg.KeyboardLayoutCfg) {
+            let obj = keyboardLayoutComp.createObject(parent, {
+                settings: modelData
+            });
+            return obj;
         }
     }
 
@@ -199,6 +204,11 @@ PanelWindow {
     Component {
         id: clockComp
         Modules.Clock {}
+    }
+
+    Component {
+        id: keyboardLayoutComp
+        Modules.KeyboardLayout {}
     }
 
     Component {

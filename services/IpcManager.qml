@@ -95,6 +95,13 @@ QtObject {
         }
     }
 
+    property IpcHandler keyboardLayoutHandler: IpcHandler {
+        target: "keyboard"
+        function nextLayout(): void {
+            Services.KeyboardLayoutService.switchNextLayout();
+        }
+    }
+
     property IpcHandler display: IpcHandler {
         target: "display"
 
